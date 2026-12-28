@@ -6,13 +6,15 @@ export const maxDuration = 30;
 
 /* =====================================================================
    SETTINGS (Cost Optimized, Fast & Hard-Locked Model)
+   Permanent Length Rule: 3 to 6 Lines Maximum (Strictly 20 to 50 Words)
+   Upgraded Anti-Repeat Opening Guard (First-Word + 2-Word + Server Opener Rotation)
    ===================================================================== */
 const MODEL = 'gemini-3.5-flash-lite'; // Hard-locked: sabse fast aur sasta model
 const MAX_ROUNDS = 2;                   // 1 single call; fail hone par sirf 1 retry round
 const CALL_TIMEOUT_MS = 12000;          // 12 second timeout
-const MAX_OUTPUT_TOKENS = 560;          // 1 to 8 lines ke liye proper token cap
+const MAX_OUTPUT_TOKENS = 280;          // 20 to 50 words (3 to 6 lines) ke liye fast token cap
 const HISTORY_SIZE = 120;               // Server memory: pichhle 120 reviews track honge
-const RECENT_WINDOW = 25;               // Lagatar 25-50 reviews me pattern repeat nahi hoga
+const RECENT_WINDOW = 25;               // Lagatar 25 reviews me pattern repeat nahi hoga
 
 /* =====================================================================
    BUSINESS PACK  (Client: DJ Suraj Rohini — Sector 24, Rohini, Delhi)
@@ -118,7 +120,7 @@ const TOPICS = {
   },
   projector_av_screens: {
     id: 'projector_av_screens',
-    text: 'projector screen and special event audio/visual services: clear visual projection and seamless AV sound sync for weddings, parties and corporate events',
+    text: 'projector screen and special event audio/visual services: clear visual projection and smooth AV sound sync for weddings, parties and corporate events',
     must: /projector|screen|screens|audio\/visual|audio visual|visual|av|display|sync/i,
   },
   birthday_private_party: {
@@ -153,7 +155,7 @@ const TOPICS = {
   },
 };
 
-// 14 Top Synced Keywords (CHIPS) — exact labels for frontend page.js & strict single-keyword isolation
+// 14 Top Synced Keywords (CHIPS) — exact labels for frontend page.js + 5 diverse openers per chip
 const CHIPS = {
   'All': {
     id: 'chip_all',
@@ -175,8 +177,11 @@ const CHIPS = {
       'You danced at a wedding sangeet and baraat powered by DJ Suraj Rohini.',
     ],
     openers: [
-      'start with booking DJ Suraj Rohini for a wedding and baraat in Delhi',
-      'start with how electric the wedding dance floor and baraat felt all evening',
+      'start with how nonstop the wedding dance floor stayed from the baraat entry till late night',
+      'start with every relative asking who was handling the shaadi and sangeet music',
+      'start with the electric energy of the Punjabi and Bollywood baraat mixes',
+      'start directly with your honest verdict on their wedding DJ performance without starting with "Booked"',
+      'start casually in the middle of a thought about how memorable your cousin’s wedding night felt',
     ],
     middleFlows: [
       'highlight the non-stop Bollywood and Punjabi wedding mixes, punchy bass and smooth transitions that kept every age group dancing',
@@ -196,13 +201,18 @@ const CHIPS = {
     strictRule: 'Focus strictly on the Pickup DJ Setup (mobile vehicle-mounted DJ rig for baraats and outdoor celebrations). Do NOT mention school events, corporate events, or projector screens.',
     personas: [
       'a groom’s brother in Rohini who booked the Pickup DJ setup for the baraat and loved the clean thumping bass on the road',
+      'a baraati in North West Delhi impressed by how clear and loud the mobile Pickup DJ sounded outdoors',
     ],
     buyerLines: [
       'You booked their Pickup DJ setup for a grand baraat procession in Delhi.',
+      'You danced along with their mobile Pickup DJ rig outdoors.',
     ],
     openers: [
-      'start with booking the Pickup DJ setup from DJ Suraj Rohini for a baraat',
-      'start with how loud, clear and punchy the mobile Pickup DJ rig sounded outdoors',
+      'start with the clean thumping bass of the mobile Pickup DJ rig echoing cleanly on the road',
+      'start with how punctual the Pickup DJ arrival was right before the baraat started',
+      'start with zero speaker distortion even at full outdoor baraat volume',
+      'start casually with how our whole baraat procession danced non-stop behind the Pickup DJ',
+      'start with a plain verdict on why their Pickup DJ setup beats ordinary roadside rigs',
     ],
     middleFlows: [
       'mention the distortion-free high bass, punctual arrival of the Pickup DJ rig and nonstop baraat energy',
@@ -221,13 +231,18 @@ const CHIPS = {
     strictRule: 'Focus strictly on High-Bass Sound, PA Systems and Live Sound quality. Do NOT mention projector screens or children’s party planning.',
     personas: [
       'an audio-conscious event host in Rohini Delhi impressed by the deep punchy bass and crystal-clear Live Sound PA speakers',
+      'a music lover at a Delhi celebration praising the balanced high-bass audio with zero harsh screeching',
     ],
     buyerLines: [
       'You hired their high-bass sound and Live Sound PA system for an event.',
+      'You experienced their crisp Live Sound and punchy bass speakers at a party.',
     ],
     openers: [
-      'start with the solid high-bass sound quality and Live Sound setup by DJ Suraj Rohini',
-      'start with how clean and punchy the PA speakers sounded even at full party volume',
+      'start with the clean, deep bass thump that had zero harsh distortion even at peak volume',
+      'start with how crisp the Live Sound and PA speakers sounded from every corner of the venue',
+      'start with the relief of having zero mic screeching or audio dropouts during the whole function',
+      'start casually with how much proper sound quality changed the entire mood of the night',
+      'start directly with your honest take on their high-bass speaker setup',
     ],
     middleFlows: [
       'highlight the deep thumping bass, zero mic feedback and balanced Live Sound coverage across the venue',
@@ -246,13 +261,18 @@ const CHIPS = {
     strictRule: 'Focus strictly on Wedding Lighting and Event Lighting services (truss lights, moving beams, dance-floor lighting). Do NOT mention school functions or projector screens.',
     personas: [
       'an event host in Delhi NCR who loved how the truss lights and wedding lighting setup elevated the entire stage and photos',
+      'a photography-loving guest in Rohini praising the moving beams and vibrant dance-floor lighting',
     ],
     buyerLines: [
       'You booked Wedding and Event lighting services from DJ Suraj Rohini.',
+      'You admired their stage truss lighting and dance-floor beams during an event.',
     ],
     openers: [
-      'start with how grand the wedding and event lighting setup looked at the venue',
-      'start with booking stage truss and event lighting from DJ Suraj Rohini',
+      'start with how concert-grade the truss lighting and moving beams made the stage look',
+      'start with every wedding photo popping brightly thanks to their vibrant event lighting',
+      'start with how neatly the truss lights were rigged and synced to the dance floor beats',
+      'start casually with the moment the venue lights came on and transformed the whole mood',
+      'start with a plain appreciative comment on their clean wedding lighting setup',
     ],
     middleFlows: [
       'describe the dynamic beams, well-synced dance-floor colours and neat truss rigging that made the stage look concert-ready',
@@ -271,13 +291,18 @@ const CHIPS = {
     strictRule: 'Focus strictly on Special Effects services for weddings and events. Do NOT mention school functions, corporate meetings, or projector screens.',
     personas: [
       'a wedding host in Rohini Delhi thrilled by how the special effects made the bride-and-groom entry and dance floor look magical',
+      'a family member who loved the exact timing of the stage special effects during peak celebration moments',
     ],
     buyerLines: [
       'You booked Special Effects services along with your event setup here.',
+      'You witnessed their stage special effects during a grand wedding entry.',
     ],
     openers: [
-      'start with booking Special Effects services from DJ Suraj Rohini for your celebration',
-      'start with how exciting the special effects made the grand entry and dance moments',
+      'start with the magical bride-and-groom entry elevated by their well-timed special effects',
+      'start with guests pulling out their phones the second the stage special effects fired up',
+      'start with how safe, neat and spot-on the timing of their special effects felt',
+      'start casually with how those special effects turned a regular stage moment into a highlight',
+      'start with a plain compliment on the wow-factor of their celebration effects',
     ],
     middleFlows: [
       'highlight the neat timing, safe execution and visual wow-factor of their stage special effects',
@@ -296,16 +321,21 @@ const CHIPS = {
     strictRule: 'Focus strictly on Projector Screen services and Special Event Audio/Visual setups. Do NOT mention Pickup DJ, baraat, or kids parties.',
     personas: [
       'an event organizer in Delhi NCR who booked projector screens and AV sound from DJ Suraj Rohini and appreciated the crisp display and clean audio sync',
+      'a family host who ran a wedding video tribute on their bright projector screen without a single glitch',
     ],
     buyerLines: [
       'You booked Projector Screen and Audio/Visual services from DJ Suraj Rohini.',
+      'You used their AV screen setup for a family video montage and event presentation.',
     ],
     openers: [
-      'start with hiring DJ Suraj Rohini for Projector Screen and Audio/Visual services',
-      'start with how crisp the screen visibility and smooth the AV sound sync were',
+      'start with how bright and clear the projector screen looked even from the back row',
+      'start with zero audio-video lag during our family tribute and presentation',
+      'start with how smoothly the AV team tested and synced the projector screens ahead of time',
+      'start casually with how neat the audio/visual display setup looked at the venue',
+      'start with a direct verdict on their reliable projector screen service',
     ],
     middleFlows: [
-      'mention the hassle-free setup, bright screen clarity and well-balanced audio/visual coordination throughout the event',
+      'mention the smooth setup, bright screen clarity and well-balanced audio/visual coordination throughout the event',
     ],
     seoKeywords: [
       'special effects and projector screen service in Delhi',
@@ -321,13 +351,18 @@ const CHIPS = {
     strictRule: 'Focus strictly on Birthday Parties and Private Events. Do NOT mention baraat, Pickup DJ, school functions, or corporate events.',
     personas: [
       'a family host in Rohini Delhi who booked DJ Suraj Rohini for a milestone birthday / private party and loved the fun playlist and crisp sound',
+      'a friend attending a private party in North West Delhi who enjoyed every song request played smoothly',
     ],
     buyerLines: [
       'You booked DJ Suraj Rohini for a birthday / private party celebration.',
+      'You hosted a lively private gathering with their DJ and sound setup.',
     ],
     openers: [
-      'start with booking DJ Suraj Rohini for a birthday party or private event in Rohini',
-      'start with how fun and lively the music made your private party',
+      'start with how much friends and family danced at our milestone birthday party',
+      'start with the lively private-party playlist that played every song request right on cue',
+      'start with how neatly their sound rig fit our private party venue without crowding the space',
+      'start casually with how upbeat the whole birthday evening felt thanks to the music',
+      'start with a plain comment on why our private celebration turned out super fun',
     ],
     middleFlows: [
       'mention how cleanly they fit the sound and lighting into the party space and played crowd-pleasing tracks on request',
@@ -346,13 +381,18 @@ const CHIPS = {
     strictRule: 'Focus strictly on Corporate Events and Touring DJ services. Do NOT mention baraat, Pickup DJ, kids parties, or school functions.',
     personas: [
       'a corporate event coordinator in Delhi NCR who hired DJ Suraj Rohini for an annual corporate gathering and appreciated the punctual AV setup and upbeat after-party set',
+      'an office team member in Delhi praising the disciplined mic/PA sound and energetic corporate DJ night',
     ],
     buyerLines: [
       'You hired DJ Suraj Rohini for a corporate gathering / touring event in Delhi NCR.',
+      'You attended an office annual party handled by their touring DJ team.',
     ],
     openers: [
-      'start with hiring DJ Suraj Rohini for a corporate event or touring DJ gig in Delhi NCR',
-      'start with how professional and punctual the audio/visual and DJ execution was',
+      'start with how disciplined and punctual the sound check was before our corporate event started',
+      'start with crisp mic audio during office speeches followed by an upbeat corporate after-party set',
+      'start with how smoothly their touring DJ team handled our entire Delhi NCR event',
+      'start casually with colleagues still talking about how fun the annual corporate DJ night was',
+      'start with a straightforward verdict on their professional corporate audio and DJ execution',
     ],
     middleFlows: [
       'highlight the crisp mic/PA clarity during speeches followed by an energetic DJ set that got the whole team dancing',
@@ -371,13 +411,18 @@ const CHIPS = {
     strictRule: 'Focus strictly on School Events, School Sound Functions, Kid Events and Children’s Party Planning. Do NOT mention baraat, Pickup DJ, or corporate parties.',
     personas: [
       'a school coordinator or parent in Rohini Delhi who booked DJ Suraj Rohini for a school sound function / children’s party and loved the clean audio and kid-friendly energy',
+      'a parent hosting a children’s party in North West Delhi pleased with the cheerful age-appropriate music',
     ],
     buyerLines: [
       'You booked DJ Suraj Rohini for a school sound function / kids event in Rohini.',
+      'You organized a children’s party with their sound and music team.',
     ],
     openers: [
-      'start with booking DJ Suraj Rohini for a school function or kids party in Rohini',
-      'start with how smoothly the school sound system and kids’ party music ran',
+      'start with how clear the microphones and speakers stayed throughout our school sound function',
+      'start with how cheerfully all the kids danced to the fun, age-appropriate party music',
+      'start with how patiently the team managed stage tracks for every school performance',
+      'start casually with parents appreciating the clean, well-balanced volume for a kids event',
+      'start with a plain thank-you for making our children’s party lively and well-organized',
     ],
     middleFlows: [
       'highlight the clear mic/PA audio for announcements and performances alongside cheerful, fun music that kept kids engaged',
@@ -443,13 +488,18 @@ const HINGLISH_LEVELS = [
   'Hindi grammar but many common English words mixed in',
 ];
 
+// 10 diverse opener angles (prevents repeating "Booked / Hired / Rohini me...")
 const OPENERS = [
-  'start with booking DJ Suraj Rohini for your event (wedding, baraat, Pickup DJ, birthday, corporate or school function)',
-  'start with how loud, punchy and clean the high-bass sound system felt',
-  'start with how energetic the playlists and mixing were that kept everyone dancing',
-  'start with the vibrant wedding/event lighting, special effects or projector screen setup',
-  'start in the middle of a thought, casually',
-  'start with your plain verdict in your own words',
+  'start with the deep, punchy high-bass sound that had zero distortion even at full volume',
+  'start with how nonstop the dance floor stayed with their Bollywood and Punjabi mixes',
+  'start with the concert-grade stage truss lighting, moving beams or special effects',
+  'start with guests asking who was running the music and sound setup',
+  'start with how punctual the sound check and 24-hour booking coordination felt',
+  'start with a personal family celebration (wedding, baraat, birthday or corporate event) without starting with "Booked" or "Hired"',
+  'start with the loud, clear outdoor energy of their mobile Pickup DJ rig',
+  'start directly with your honest verdict on DJ Suraj’s mixing and crowd sense',
+  'start in the middle of a thought about why families in Rohini have trusted them since 2015',
+  'start with how crisp the Live Sound PA speakers or projector AV screens performed',
 ];
 
 const MIDDLE_FLOWS = [
@@ -473,21 +523,22 @@ const BUYER_LINES = [
   'You used their Live Sound, projector screens and DJ for a corporate or school event.',
 ];
 
+// Diverse openings in every concise 20–50 word tone sample
 const EXAMPLES = {
   ENGLISH: [
-    'Loved the punchy high-bass sound and nonstop party mixes by DJ Suraj Rohini.',
-    'Booked DJ Suraj Rohini from Sector 24 for our wedding baraat and lighting, solid bass, punctual setup and everyone danced non-stop.',
-    'Hired DJ Suraj Rohini in Sector 24 North West Delhi for my cousin’s wedding and baraat, and they completely nailed the vibe. Their high-bass sound system and stage lighting looked concert-grade, and the energetic Bollywood and Punjabi mixes kept guests on the dance floor all night. Punctual team, smooth 24-hour coordination and easily a top DJ service in Rohini.',
+    'Punchy high-bass sound and nonstop Bollywood mixes kept our whole wedding dance floor packed with DJ Suraj Rohini.',
+    'Punctual setup, vibrant truss lighting and zero audio distortion made our cousin’s baraat in Sector 24 North West Delhi super lively.',
+    'Every guest kept asking about the DJ at our private party in Rohini. Clean PA sound, quick 24-hour coordination and energetic mixing that genuinely read the crowd.',
   ],
   HINGLISH: [
-    'rohini sector 24 me dj suraj ka high bass sound aur party mix ekdum zabardast raha.',
-    'shaadi aur baraat ke liye pickup dj aur lighting book ki thi, bass bahut punchy tha aur sab guests non-stop dance karte rahe.',
-    'north west delhi me family wedding ke liye DJ Suraj Rohini ko book kiya tha aur poora mahol bana diya. Sound quality ekdum clear aur high-bass thi, event lighting aur special effects se stage ka look shandaar laga, aur time par setup ready mil gaya, Rohini aur Delhi NCR me best DJ service hai.',
+    'punchy high-bass sound aur nonstop punjabi mixes ne shaadi ka poora mahol bana diya, DJ Suraj Rohini ki mixing kamaal hai.',
+    'humari family wedding me Pickup DJ aur stage lighting bilkul time par ready mili, koi distortion nahi tha aur sab guests khul kar naache.',
+    '24 hours coordination aur solid bass quality ki wajah se Sector 24 Rohini me yeh best DJ service lagi, lighting aur special effects bhi shandaar the.',
   ],
 };
 
 /* =====================================================================
-   ENGINE  (Master Length Rotation + Single-Keyword Selection + Strict Alignment)
+   ENGINE  (Permanent 3–6 Line / 20–50 Word Rotation + Strict Opening Diversity)
    ===================================================================== */
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const chance = (p) => Math.random() < p;
@@ -515,48 +566,64 @@ function pickModel(recentModels) {
   return pickWeighted(flat.length ? flat : [{ name: MODEL_SERIES[0].variants[0][0], series: MODEL_SERIES[0].n, w: 1 }]);
 }
 
-/* ---- Master Dynamic Length System (1 to 8 Lines · Forced Tier Rotation) ---- */
+/* ---- Permanent Concise Length System (3 to 6 Lines · Strictly 20 to 50 Words) ---- */
 const LENGTHS = [
-  { w: 11, lines: 1, bucket: 'short',  min: 9,  max: 15,  rule: 'STRICTLY ONE short line (1 crisp sentence, 10 to 15 words total). Be super brief and direct.' },
-  { w: 20, lines: 2, bucket: 'short',  min: 16, max: 24,  rule: 'STRICTLY TWO short lines (1 to 2 crisp sentences, 17 to 23 words total). Keep it short and punchy.' },
-  { w: 15, lines: 3, bucket: 'medium', min: 26, max: 35,  rule: 'THREE lines (2 natural sentences, 27 to 34 words total).' },
-  { w: 16, lines: 4, bucket: 'medium', min: 37, max: 47,  rule: 'FOUR lines (3 sentences, 38 to 46 words total).' },
-  { w: 11, lines: 5, bucket: 'medium', min: 49, max: 60,  rule: 'FIVE lines (3 to 4 sentences, 50 to 59 words total).' },
-  { w: 12, lines: 6, bucket: 'long',   min: 62, max: 74,  rule: 'SIX detailed lines (4 sentences, 63 to 73 words total). Share concrete details about the event, high-bass sound, lighting/effects and crowd energy.' },
-  { w: 9,  lines: 7, bucket: 'long',   min: 75, max: 88,  rule: 'SEVEN detailed lines (4 to 5 sentences, 76 to 87 words total). Tell the full event experience with DJ Suraj Rohini from punctual setup and sound quality to playlists and guest reactions.' },
-  { w: 6,  lines: 8, bucket: 'long',   min: 89, max: 105, rule: 'EIGHT rich lines (5 to 6 sentences, 90 to 103 words total). Write a thorough heartfelt review covering the occasion, sound/bass & lighting setup, energetic mixing, team coordination and why you recommend them in Rohini & Delhi NCR.' },
+  {
+    w: 26,
+    lines: 3,
+    bucket: 'compact',
+    min: 20,
+    max: 27,
+    rule: 'STRICTLY THREE crisp lines (2 natural sentences, 20 to 27 words total). Keep it concise and punchy.',
+  },
+  {
+    w: 30,
+    lines: 4,
+    bucket: 'balanced',
+    min: 28,
+    max: 35,
+    rule: 'FOUR neat lines (2 to 3 sentences, 28 to 35 words total). Balanced, natural and specific.',
+  },
+  {
+    w: 26,
+    lines: 5,
+    bucket: 'balanced',
+    min: 36,
+    max: 43,
+    rule: 'FIVE natural lines (3 sentences, 36 to 43 words total). Share concrete sound, lighting and crowd-energy details concisely.',
+  },
+  {
+    w: 18,
+    lines: 6,
+    bucket: 'detailed',
+    min: 44,
+    max: 50,
+    rule: 'SIX crisp lines (3 to 4 sentences, 44 to 50 words total — NEVER exceed 50 words).',
+  },
 ];
 
 const SERVER_LENGTHS = [];
+const SERVER_OPENERS = [];
+const SERVER_KWS = [];
 
-function chooseLength(recent, minLines = 1) {
+function chooseLength(recent, minLines = 3) {
   const history = recent.length ? recent : SERVER_LENGTHS;
   const lastEntries = history.filter((r) => r && r.lines).slice(-3);
   const lastLines = lastEntries.map((r) => r.lines);
   const lastBucket = lastEntries.length
     ? lastEntries[lastEntries.length - 1].bucket ||
-      (lastEntries[lastEntries.length - 1].lines <= 2
-        ? 'short'
+      (lastEntries[lastEntries.length - 1].lines <= 3
+        ? 'compact'
         : lastEntries[lastEntries.length - 1].lines <= 5
-          ? 'medium'
-          : 'long')
+          ? 'balanced'
+          : 'detailed')
     : null;
-  const recentBuckets = lastEntries.slice(-2).map(
-    (r) => r.bucket || (r.lines <= 2 ? 'short' : r.lines <= 5 ? 'medium' : 'long')
-  );
 
   let pool = LENGTHS.filter((x) => x.lines >= minLines);
 
   if (lastBucket) {
     const diffBucket = pool.filter((x) => x.bucket !== lastBucket);
     if (diffBucket.length) pool = diffBucket;
-  }
-
-  if (recentBuckets.length === 2 && recentBuckets[0] !== recentBuckets[1]) {
-    const thirdBucket = pool.filter((x) => !recentBuckets.includes(x.bucket));
-    if (thirdBucket.length && chance(0.82)) {
-      pool = thirdBucket;
-    }
   }
 
   const freshLines = pool.filter((x) => !lastLines.includes(x.lines));
@@ -590,13 +657,16 @@ function chosenChips(body) {
   return valid.map((l) => ({ label: l, ...CHIPS[l] }));
 }
 
-function chooseFrom(list, key, recent, n = 8) {
-  const last = recent.map((r) => r[key]).filter((v) => v !== undefined && v !== null).slice(-n);
-  const pool = list.filter((x) => !last.includes(x));
+function chooseFrom(list, key, recent, n = 8, serverFallback = []) {
+  const clientUsed = recent.map((r) => r[key]).filter((v) => v !== undefined && v !== null);
+  const combined = [...serverFallback, ...clientUsed].slice(-n);
+  let pool = list.filter((x) => !combined.includes(x));
+  if (!pool.length && list.length > 2) {
+    const lastTwo = combined.slice(-2);
+    pool = list.filter((x) => !lastTwo.includes(x));
+  }
   return pick(pool.length ? pool : list);
 }
-
-const SERVER_KWS = [];
 
 function chooseKeyword(recent, allowedList = SEO_KEYWORDS) {
   let used = recent.map((r) => r.seo).filter(Boolean).slice(-15);
@@ -632,11 +702,15 @@ const KW_STOP_WORDS = new Set([
   'shiv', 'mandir', 'jj', 'colony', 'service', 'best', 'near', 'in', 'and', 'for',
 ]);
 
-/* ------------------ Memory & 120-Review Anti-Repetition ------------------ */
+/* ------------------ Memory & 120-Review Anti-Repetition (Upgraded Opening Guards) ------------------ */
 const HISTORY = [];
 const HITS = new Map();
 
-const openingOf = (text) => text.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(Boolean).slice(0, 3).join(' ');
+const cleanTokens = (text) => text.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(Boolean);
+const firstWordOf = (text) => cleanTokens(text)[0] || '';
+const opening2Of = (text) => cleanTokens(text).slice(0, 2).join(' ');
+const openingOf = (text) => cleanTokens(text).slice(0, 3).join(' ');
+
 const wordSet = (t) =>
   new Set(
     t
@@ -646,12 +720,31 @@ const wordSet = (t) =>
       .filter((w) => w.length > 2 && !KW_STOP_WORDS.has(w))
   );
 
-function tooSimilar(text, recentOpenings) {
-  const open = openingOf(text);
-  if (recentOpenings.includes(open)) return true;
+function tooSimilar(text, recent) {
+  const open3 = openingOf(text);
+  const open2 = opening2Of(text);
+  const w1 = firstWordOf(text);
+
+  const clientOpen3 = recent.map((r) => r.open).filter(Boolean);
+  const clientOpen2 = recent.map((r) => r.open2 || (r.open ? r.open.split(' ').slice(0, 2).join(' ') : '')).filter(Boolean);
+  const clientFirst4 = recent.slice(-4).map((r) => r.first || (r.open ? r.open.split(' ')[0] : '')).filter(Boolean);
+
+  // Guard 1: Exact 3-word or 2-word opening repeat in client window
+  if (clientOpen3.includes(open3) || clientOpen2.includes(open2)) return true;
+
+  // Guard 2: Same starting word (e.g. "Booked", "Hired", "Rohini") within last 4 reviews
+  if (w1 && clientFirst4.includes(w1)) return true;
+
+  const serverLast4First = HISTORY.slice(-4).map((h) => h.first).filter(Boolean);
+  if (w1 && serverLast4First.includes(w1)) return true;
+
+  const serverLast25Open2 = HISTORY.slice(-RECENT_WINDOW).map((h) => h.open2).filter(Boolean);
+  if (open2 && serverLast25Open2.includes(open2)) return true;
+
+  // Guard 3: 120-review full history check for exact 3-word opening & >36% word overlap
   const ws = wordSet(text);
   for (const h of HISTORY) {
-    if (h.open === open) return true;
+    if (h.open === open3) return true;
     if (ws.size < 7 || h.ws.size < 7) continue;
     let inter = 0;
     for (const w of ws) if (h.ws.has(w)) inter++;
@@ -662,8 +755,23 @@ function tooSimilar(text, recentOpenings) {
 }
 
 function remember(text) {
-  HISTORY.push({ open: openingOf(text), ws: wordSet(text) });
+  HISTORY.push({
+    first: firstWordOf(text),
+    open2: opening2Of(text),
+    open: openingOf(text),
+    ws: wordSet(text),
+  });
   while (HISTORY.length > HISTORY_SIZE) HISTORY.shift();
+}
+
+function getRecentAvoidOpenings(recent, extraAvoid = []) {
+  const fromClient = recent.slice(-8).map((r) => r.open2 || r.open).filter(Boolean);
+  const fromServer = HISTORY.slice(-8).map((h) => h.open2).filter(Boolean);
+  const firstWords = [
+    ...recent.slice(-4).map((r) => r.first || (r.open ? r.open.split(' ')[0] : '')),
+    ...HISTORY.slice(-4).map((h) => h.first),
+  ].filter(Boolean);
+  return [...new Set([...extraAvoid, ...fromClient, ...fromServer, ...firstWords])].slice(0, 14);
 }
 
 function rateLimited(request) {
@@ -798,8 +906,8 @@ function startsBanned(text) {
   return BANNED_OPENINGS.some((b) => t.startsWith(b.toLowerCase()));
 }
 
-/* ------------------ Compressed Prompt Builder (Length-Aware + Strict Alignment) ------------------ */
-function buildPrompt(body, recent) {
+/* ------------------ Compressed Prompt Builder (3–6 Lines + Fresh Openings) ------------------ */
+function buildPrompt(body, recent, extraAvoidOpenings = []) {
   const language = body.language === 'HINGLISH' ? 'HINGLISH' : 'ENGLISH';
   const businessName = String(body.businessName || 'DJ Suraj Rohini').slice(0, 120);
   const category = String(body.category || 'DJ SERVICE, HIGH-BASS SOUND, LIGHTING & EVENT AV IN ROHINI, DELHI').slice(0, 200);
@@ -814,11 +922,10 @@ function buildPrompt(body, recent) {
   const activeChip = chips[0] || null;
   const isStrictChip = Boolean(activeChip && activeChip.strictRule);
 
-  const length = chooseLength(recent, 1);
-  const isShort = length.bucket === 'short';
-  const isLong = length.bucket === 'long';
+  const length = chooseLength(recent, 3);
+  const isDetailed = length.bucket === 'detailed';
 
-  const picked = !isStrictChip && !isShort && chance(0.58) ? pickModel(recentModels) : null;
+  const picked = !isStrictChip && chance(0.55) ? pickModel(recentModels) : null;
   const model = picked ? picked.name : null;
 
   const persona = isStrictChip
@@ -831,26 +938,18 @@ function buildPrompt(body, recent) {
   const extraChips = [];
 
   let bonusTopic = null;
-  let secondBonusTopic = null;
-  if (length.lines >= 4 && (isLong || chance(0.65))) {
+  if (length.lines >= 5 && (isDetailed || chance(0.55))) {
     const bonusPool = isStrictChip ? SUPPORTING_TOPICS : ALL_TOPICS;
     const recentTopics = recent.map((r) => r.topic).filter(Boolean).slice(-12);
     const freshPool = bonusPool.filter((t) => t !== primaryTopic.id && !recentTopics.includes(t));
     const candidateKey = pick(freshPool.length ? freshPool : bonusPool.filter((t) => t !== primaryTopic.id));
     if (candidateKey && TOPICS[candidateKey]) bonusTopic = TOPICS[candidateKey];
-
-    if (isLong) {
-      const secondPool = SUPPORTING_TOPICS.filter(
-        (t) => t !== primaryTopic.id && (!bonusTopic || t !== bonusTopic.id)
-      );
-      const secondKey = pick(secondPool);
-      if (secondKey && TOPICS[secondKey]) secondBonusTopic = TOPICS[secondKey];
-    }
   }
 
+  // Both strict chips and All mode now rotate openers with server + client memory!
   const opener = isStrictChip
-    ? pick(activeChip.openers)
-    : chooseFrom(OPENERS, 'opener', recent, 9);
+    ? chooseFrom(activeChip.openers, 'opener', recent, 4, SERVER_OPENERS)
+    : chooseFrom(OPENERS, 'opener', recent, 9, SERVER_OPENERS);
   const middleFlow = isStrictChip
     ? pick(activeChip.middleFlows)
     : chooseFrom(MIDDLE_FLOWS, 'mid', recent, 5);
@@ -862,21 +961,19 @@ function buildPrompt(body, recent) {
     : pick(WRITING_STYLES);
   const useFullStop = chance(0.80);
   const hinglishLevel = pick(HINGLISH_LEVELS);
-  const buyerLine = isShort
-    ? ''
-    : isStrictChip
-      ? pick(activeChip.buyerLines) + ' '
-      : length.lines >= 3 && chance(0.5)
-        ? pick(BUYER_LINES) + ' '
-        : '';
+  const buyerLine = isStrictChip
+    ? pick(activeChip.buyerLines) + ' '
+    : chance(0.5)
+      ? pick(BUYER_LINES) + ' '
+      : '';
 
-  const mentionName = length.lines >= 3 && chance(0.45);
-  const mentionArtist = length.lines >= 4 && (primaryTopic.id === 'legacy_2015_trust' ? chance(0.65) : chance(0.28));
+  const mentionName = chance(0.45);
+  const mentionArtist = primaryTopic.id === 'legacy_2015_trust' ? chance(0.65) : chance(0.28);
   const useEmoji = chance(0.08);
 
-  const includeSeo = length.lines >= 2;
   const seo = chooseKeyword(recent, isStrictChip ? activeChip.seoKeywords : SEO_KEYWORDS);
   const kwPlacement = pick(KEYWORD_PLACEMENTS);
+  const avoidOpenings = getRecentAvoidOpenings(recent, extraAvoidOpenings);
 
   const languageBlock =
     language === 'HINGLISH'
@@ -895,20 +992,19 @@ You are ${persona.text}. ${buyerLine}You booked or experienced this ${SHOP_WORD}
 Business: ${businessName} (${city}) | ${category}
 About: ${description}
 
-Tone samples (feel only, never copy words/structure):
+Tone samples (feel only — NEVER copy their opening words or sentence structure):
 ${examples}
 
 THIS REVIEW:
-- TARGET LENGTH (CRITICAL — DO NOT IGNORE): ${length.rule} You MUST stay strictly within ${length.min} to ${length.max} words.
+- TARGET LENGTH (CRITICAL — DO NOT EXCEED 50 WORDS): ${length.rule} Stay strictly between ${length.min} and ${length.max} words (overall hard limit: 20 to 50 words max).
 - Main topic: ${primaryTopic.text}.
 ${isStrictChip ? `- STRICT SERVICE BOUNDARY: ${activeChip.strictRule}` : ''}
-${bonusTopic ? `- Also weave in a natural mention of ${bonusTopic.text}.` : '- Keep it focused strictly on the main topic.'}
-${secondBonusTopic ? `- Since this is a longer review, also naturally touch on ${secondBonusTopic.text}.` : ''}
+${bonusTopic ? `- Also weave in a brief natural mention of ${bonusTopic.text}.` : '- Keep it focused strictly on the main topic.'}
 - Style: ${style}.
-- Opening: ${opener}.
+- Opening angle: ${opener}.
 ${length.lines >= 4 ? `- Middle flow: ${middleFlow}.` : ''}
-${length.lines >= 3 ? `- Ending: ${ending}.` : '- Stop immediately after the short point — no extra wrap-up sentence.'}
-${includeSeo ? `- SEO KEYWORD (MANDATORY): Naturally include the phrase "${seo}" ${kwPlacement}.` : '- Keep it ultra-brief; no need to force a long keyword phrase.'}
+- Ending: ${ending}.
+- SEO KEYWORD (MANDATORY): Naturally include the phrase "${seo}" ${kwPlacement}.
 ${mentionName ? `- Mention "DJ Suraj Rohini" once naturally.` : '- Do not repeat the full business name.'}
 ${model ? `- You may mention ${model}.` : ''}
 ${mentionArtist ? `- Mention "${OWNER_NAME}" once naturally.` : '- Do not name any person.'}
@@ -918,6 +1014,7 @@ RULES:
 - ONE single paragraph. No line breaks, bullets, or title.
 ${punctuationRule}
 - Never start with: ${BANNED_OPENINGS.join(', ')}.
+${avoidOpenings.length ? `- FRESH OPENING MANDATORY: Do NOT start your review with any of these recently used opening words/phrases: ${avoidOpenings.join(', ')}.` : ''}
 - Sound like a real human host or party guest praising from the heart, not an ad. No hashtags, slogans, keyword stuffing, or heavy marketing words.
 - SERVICE ACCURACY: Only mention verified services of DJ Suraj Rohini (Wedding & Baraat DJ, Pickup DJ setup, High-Bass Sound & PA systems, Live Sound, Wedding & Event Lighting, Special Effects, Projector Screens & Audio/Visual services, Birthday & Private Parties, Corporate Events, Touring DJ, School Events / School Sound Functions & Kids Events). Never mention catering, photography, or venue rooms.
 - No fake facts: no other DJ names, no exact rupee event fees (like ₹15,000 or ₹1,50,000), no fake discount percentages.
@@ -940,9 +1037,9 @@ async function callGemini(apiKey, payload, signal) {
   return { res, data };
 }
 
-/* ------------------ Single-Shot Attempt + Auto-Repair ------------------ */
-async function attempt(apiKey, body, recent, signal, strict = true) {
-  const built = buildPrompt(body, recent);
+/* ------------------ Single-Shot Attempt + Auto-Repair (Hard 20–50 Word Cap) ------------------ */
+async function attempt(apiKey, body, recent, signal, strict = true, extraAvoidOpenings = []) {
+  const built = buildPrompt(body, recent, extraAvoidOpenings);
   const { prompt, length, persona, topic, extraChips, opener, middleFlow, ending, seo, model, language, useFullStop } = built;
 
   const payload = {
@@ -974,24 +1071,23 @@ async function attempt(apiKey, body, recent, signal, strict = true) {
     const stillOk = (t) => topic.must.test(t) && extraChips.every((c) => c.must.test(t));
 
     let words = countWords(review);
-    if (words > length.max + 4) {
-      review = trimToLimit(review, length.max + 2, stillOk);
+    const hardCap = Math.min(50, length.max + 2);
+    if (words > hardCap) {
+      review = trimToLimit(review, Math.min(50, length.max), stillOk);
       words = countWords(review);
     }
 
     review = finalizeReview(review, useFullStop);
     words = countWords(review);
 
-    const maxPad = length.bucket === 'short' ? (strict ? 3 : 6) : (strict ? 7 : 14);
-    const minFactor = length.bucket === 'long' ? (strict ? 0.82 : 0.72) : (strict ? 0.78 : 0.68);
-    const maxAllowed = length.max + maxPad;
-    const minAllowed = Math.max(7, Math.floor(length.min * minFactor));
+    const maxAllowed = strict ? Math.min(50, length.max + 2) : 52;
+    const minAllowed = strict ? Math.max(20, length.min - 2) : 18;
 
-    if (words > maxAllowed) return { ok: false, error: 'Review too long for target length.' };
-    if (words < minAllowed) return { ok: false, error: 'Review too short for target length.' };
+    if (words > maxAllowed) return { ok: false, error: 'Review too long (max 50 words).', rejectedOpen: opening2Of(review) };
+    if (words < minAllowed) return { ok: false, error: 'Review too short (min 20 words).', rejectedOpen: opening2Of(review) };
     if (/[\u0900-\u097F]/.test(review)) return { ok: false, error: 'Devanagari used.' };
     if (AI_PHRASES.test(review)) return { ok: false, error: 'Robotic phrase used.' };
-    if (startsBanned(review)) return { ok: false, error: 'Banned opening used.' };
+    if (startsBanned(review)) return { ok: false, error: 'Banned opening used.', rejectedOpen: opening2Of(review) };
     if (!languageOk(review, language, words)) return { ok: false, error: 'Wrong language style.' };
     if (!topic.must.test(review)) return { ok: false, error: 'Review missed the selected topic.' };
     if (topic.forbid && topic.forbid.test(review)) return { ok: false, error: 'Review mentioned an unrelated service.' };
@@ -1000,8 +1096,9 @@ async function attempt(apiKey, body, recent, signal, strict = true) {
     }
     if (extraChips.some((c) => !c.must.test(review))) return { ok: false, error: 'Review missed a selected keyword.' };
 
-    const recentOpenings = recent.map((r) => r.open).filter(Boolean);
-    if (tooSimilar(review, recentOpenings)) return { ok: false, error: 'Too similar to an earlier review.' };
+    if (tooSimilar(review, recent)) {
+      return { ok: false, error: 'Opening or wording too similar to an earlier review.', rejectedOpen: opening2Of(review) };
+    }
 
     return {
       ok: true,
@@ -1018,6 +1115,8 @@ async function attempt(apiKey, body, recent, signal, strict = true) {
         ending,
         seo,
         model: model || null,
+        first: firstWordOf(review),
+        open2: opening2Of(review),
         open: openingOf(review),
       },
     };
@@ -1045,19 +1144,22 @@ export async function POST(request) {
       .slice(-RECENT_WINDOW);
 
     let lastError = 'Failed to generate review draft.';
+    const extraAvoidOpenings = [];
 
     for (let round = 0; round < MAX_ROUNDS; round++) {
       const strict = round === 0;
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), CALL_TIMEOUT_MS);
 
-      const result = await attempt(apiKey, body, recent, controller.signal, strict);
+      const result = await attempt(apiKey, body, recent, controller.signal, strict, extraAvoidOpenings);
       clearTimeout(timer);
 
       if (result.ok) {
         remember(result.review);
         SERVER_KWS.push(result.meta.seo);
         while (SERVER_KWS.length > SEO_KEYWORDS.length) SERVER_KWS.shift();
+        SERVER_OPENERS.push(result.meta.opener);
+        while (SERVER_OPENERS.length > RECENT_WINDOW) SERVER_OPENERS.shift();
         SERVER_LENGTHS.push({ lines: result.meta.lines, bucket: result.meta.bucket });
         while (SERVER_LENGTHS.length > RECENT_WINDOW) SERVER_LENGTHS.shift();
 
@@ -1068,6 +1170,7 @@ export async function POST(request) {
         }
         return NextResponse.json({ review: result.review, meta: result.meta });
       }
+      if (result.rejectedOpen) extraAvoidOpenings.push(result.rejectedOpen);
       lastError = result.error;
     }
 
