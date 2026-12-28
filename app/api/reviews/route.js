@@ -7,12 +7,13 @@ export const maxDuration = 30;
 /* =====================================================================
    SETTINGS (Cost Optimized, Fast & Hard-Locked Model)
    Permanent Length Rule: 3 to 6 Lines Maximum (Strictly 20 to 50 Words)
-   Upgraded Anti-Repeat Opening Guard (First-Word + 2-Word + Server Opener Rotation)
+   Fixed: thinkingLevel:'minimal' + MAX_OUTPUT_TOKENS:600 so Gemini 3.5
+          Flash-Lite NEVER cuts off during thinking + "All" rotates all 13 topics!
    ===================================================================== */
 const MODEL = 'gemini-3.5-flash-lite'; // Hard-locked: sabse fast aur sasta model
-const MAX_ROUNDS = 2;                   // 1 single call; fail hone par sirf 1 retry round
+const MAX_ROUNDS = 3;                   // Up to 3 fast rounds (Round 1-2 strict, Round 3 relaxed)
 const CALL_TIMEOUT_MS = 12000;          // 12 second timeout
-const MAX_OUTPUT_TOKENS = 280;          // 20 to 50 words (3 to 6 lines) ke liye fast token cap
+const MAX_OUTPUT_TOKENS = 600;          // Safe headroom for Gemini 3.5 thinking + 20-50 word review
 const HISTORY_SIZE = 120;               // Server memory: pichhle 120 reviews track honge
 const RECENT_WINDOW = 25;               // Lagatar 25 reviews me pattern repeat nahi hoga
 
@@ -23,28 +24,6 @@ const RECENT_WINDOW = 25;               // Lagatar 25 reviews me pattern repeat 
    Verified Phone / WhatsApp: +91 85859 06647 | Instagram: @dj_suraj_rohini
    Rating: 4.9★ (75+ Google Reviews, 101+ Justdial) | Open 24 Hours
    Operating Since: 2015 | Coverage: Rohini, North West Delhi & Delhi NCR
-   100% Verified Services & Specialties from Google Profile & Services List:
-   1. Wedding & Baraat DJ:
-      - Wedding events, Weddings, grand Baraat celebrations & sangeet nights
-   2. Pickup DJ Setup:
-      - Mobile Pickup DJ setup for lively Baraats, processions & outdoor events
-   3. High-Bass Sound & Live Sound:
-      - Loud, punchy high-bass sound, PA systems & Live Sound setups
-   4. Wedding & Event Lighting:
-      - Concert-style truss lighting, Wedding lighting & Event lighting services
-   5. Special Effects Services:
-      - Crowd-wowing stage special effects for grand entries & dance floors
-   6. Projector Screen & Audio/Visual Services:
-      - Projector screen services & Special event audio/visual setups
-   7. Birthday & Private Parties:
-      - Birthday parties, Private events & Special events with custom playlists
-   8. Corporate & Touring DJ Services:
-      - Corporate events, Touring DJ services & professional event sound
-   9. School & Kids Events:
-      - School events, School sound functions, Kid events & Children's party planning
-   10. Energetic Crowd-Pleasing Playlists & 24-Hour Support (Since 2015):
-       - Non-stop Bollywood, Punjabi & party mixes that keep guests dancing
-       - Open 24 hours support & punctual setup across Rohini & Delhi NCR
    ===================================================================== */
 const OWNER_NAME = process.env.OWNER_NAME || 'DJ Suraj';
 const SHOP_WORD = 'DJ, event sound, lighting and audio-visual service provider';
@@ -155,13 +134,8 @@ const TOPICS = {
   },
 };
 
-// 14 Top Synced Keywords (CHIPS) — exact labels for frontend page.js + 5 diverse openers per chip
+// Specific chips ONLY ("All" intentionally omitted here so "All" triggers chooseTopic() across all 13 topics!)
 const CHIPS = {
-  'All': {
-    id: 'chip_all',
-    text: 'overall DJ, high-bass sound, wedding/event lighting, special effects, screens and energetic party experience with DJ Suraj Rohini',
-    must: /dj|sound|bass|lighting|wedding|baraat|party|music|playlist|rohini|delhi|suraj/i,
-  },
   'Wedding & Baraat DJ': {
     id: 'chip_wedding_baraat',
     text: 'high-energy wedding DJ and baraat music sets that keep the bride, groom and guests dancing non-stop',
@@ -488,7 +462,6 @@ const HINGLISH_LEVELS = [
   'Hindi grammar but many common English words mixed in',
 ];
 
-// 10 diverse opener angles (prevents repeating "Booked / Hired / Rohini me...")
 const OPENERS = [
   'start with the deep, punchy high-bass sound that had zero distortion even at full volume',
   'start with how nonstop the dance floor stayed with their Bollywood and Punjabi mixes',
@@ -650,10 +623,12 @@ function chooseTopic(recent) {
   return TOPICS[pick(pool.length ? pool : ALL_TOPICS)];
 }
 
-// Single-keyword selection only
+// Single-keyword selection only; "All" returns [] so chooseTopic() rotates all 13 topics!
 function chosenChips(body) {
   const labels = Array.isArray(body.selectedChips) ? body.selectedChips : [];
-  const valid = labels.filter((l) => typeof l === 'string' && CHIPS[l]).slice(0, 1);
+  const valid = labels
+    .filter((l) => typeof l === 'string' && l !== 'All' && CHIPS[l])
+    .slice(0, 1);
   return valid.map((l) => ({ label: l, ...CHIPS[l] }));
 }
 
@@ -729,10 +704,7 @@ function tooSimilar(text, recent) {
   const clientOpen2 = recent.map((r) => r.open2 || (r.open ? r.open.split(' ').slice(0, 2).join(' ') : '')).filter(Boolean);
   const clientFirst4 = recent.slice(-4).map((r) => r.first || (r.open ? r.open.split(' ')[0] : '')).filter(Boolean);
 
-  // Guard 1: Exact 3-word or 2-word opening repeat in client window
   if (clientOpen3.includes(open3) || clientOpen2.includes(open2)) return true;
-
-  // Guard 2: Same starting word (e.g. "Booked", "Hired", "Rohini") within last 4 reviews
   if (w1 && clientFirst4.includes(w1)) return true;
 
   const serverLast4First = HISTORY.slice(-4).map((h) => h.first).filter(Boolean);
@@ -741,7 +713,6 @@ function tooSimilar(text, recent) {
   const serverLast25Open2 = HISTORY.slice(-RECENT_WINDOW).map((h) => h.open2).filter(Boolean);
   if (open2 && serverLast25Open2.includes(open2)) return true;
 
-  // Guard 3: 120-review full history check for exact 3-word opening & >36% word overlap
   const ws = wordSet(text);
   for (const h of HISTORY) {
     if (h.open === open3) return true;
@@ -946,7 +917,6 @@ function buildPrompt(body, recent, extraAvoidOpenings = []) {
     if (candidateKey && TOPICS[candidateKey]) bonusTopic = TOPICS[candidateKey];
   }
 
-  // Both strict chips and All mode now rotate openers with server + client memory!
   const opener = isStrictChip
     ? chooseFrom(activeChip.openers, 'opener', recent, 4, SERVER_OPENERS)
     : chooseFrom(OPENERS, 'opener', recent, 9, SERVER_OPENERS);
@@ -1046,9 +1016,10 @@ async function attempt(apiKey, body, recent, signal, strict = true, extraAvoidOp
     contents: [{ role: 'user', parts: [{ text: `Write the review for ${body.businessName || 'DJ Suraj Rohini'} now.` }] }],
     systemInstruction: { parts: [{ text: prompt }] },
     generationConfig: {
-      temperature: 1.0,
-      topP: 0.95,
       maxOutputTokens: MAX_OUTPUT_TOKENS,
+      thinkingConfig: {
+        thinkingLevel: 'minimal',
+      },
     },
   };
 
@@ -1080,8 +1051,8 @@ async function attempt(apiKey, body, recent, signal, strict = true, extraAvoidOp
     review = finalizeReview(review, useFullStop);
     words = countWords(review);
 
-    const maxAllowed = strict ? Math.min(50, length.max + 2) : 52;
-    const minAllowed = strict ? Math.max(20, length.min - 2) : 18;
+    const maxAllowed = strict ? Math.min(50, length.max + 2) : 54;
+    const minAllowed = strict ? Math.max(20, length.min - 2) : 16;
 
     if (words > maxAllowed) return { ok: false, error: 'Review too long (max 50 words).', rejectedOpen: opening2Of(review) };
     if (words < minAllowed) return { ok: false, error: 'Review too short (min 20 words).', rejectedOpen: opening2Of(review) };
@@ -1096,7 +1067,7 @@ async function attempt(apiKey, body, recent, signal, strict = true, extraAvoidOp
     }
     if (extraChips.some((c) => !c.must.test(review))) return { ok: false, error: 'Review missed a selected keyword.' };
 
-    if (tooSimilar(review, recent)) {
+    if (strict && tooSimilar(review, recent)) {
       return { ok: false, error: 'Opening or wording too similar to an earlier review.', rejectedOpen: opening2Of(review) };
     }
 
@@ -1147,7 +1118,7 @@ export async function POST(request) {
     const extraAvoidOpenings = [];
 
     for (let round = 0; round < MAX_ROUNDS; round++) {
-      const strict = round === 0;
+      const strict = round < 2;
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), CALL_TIMEOUT_MS);
 
