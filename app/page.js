@@ -18,6 +18,8 @@ const GALLERY_CANDIDATES = Array.from(
   (_, i) => `${GALLERY_FOLDER}/photo${i + 1}.${GALLERY_EXT}`
 );
 
+const RECENT_STORAGE_KEY = "dj_suraj_rohini_recent_v1";
+
 function probeImage(src) {
   return new Promise((resolve) => {
     try {
@@ -52,7 +54,6 @@ const CLIENT_CONFIG = {
   cleanPhone: "918585906647",
   logoUrl: "/logo.png", // /public/logo.png (na ho to monogram dikhega)
   logoInitials: "DS",
-  // TODO: yahan client ka asli Google write-review link / Place ID replace kar sakte hain
   googleReviewUrl:
     "https://search.google.com/local/writereview?placeid=ChIJ02xxM78HDTkRcpCgJ2E6VwU",
   mapsDirectionUrl:
@@ -322,6 +323,18 @@ export default function DjSurajRohiniPage() {
   const { displayText, isTyping } = useTypewriter(reviewDraft);
 
   useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(RECENT_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          recentLengthsRef.current = parsed.slice(-15);
+        }
+      }
+    } catch {
+      // Ignore storage errors
+    }
+
     setMounted(true);
 
     return () => {
@@ -476,10 +489,18 @@ export default function DjSurajRohiniPage() {
       if (requestId !== requestIdRef.current) return;
 
       if (data.meta) {
-        recentLengthsRef.current = [
-          ...recentLengthsRef.current,
-          data.meta,
-        ].slice(-6);
+        const updatedRecent = [...recentLengthsRef.current, data.meta].slice(
+          -15
+        );
+        recentLengthsRef.current = updatedRecent;
+        try {
+          window.localStorage.setItem(
+            RECENT_STORAGE_KEY,
+            JSON.stringify(updatedRecent)
+          );
+        } catch {
+          // Ignore storage errors
+        }
       }
 
       setReviewDraft(data.review.trim());
@@ -487,16 +508,10 @@ export default function DjSurajRohiniPage() {
       if (err.name === "AbortError") return;
 
       if (requestId === requestIdRef.current) {
-        const focusLabel = labels[0] || "All";
-        const isHinglish = lang === "HINGLISH";
-        const fallbackText = isHinglish
-          ? focusLabel === "All"
-            ? "rohini sector 24 me DJ Suraj Rohini ka high-bass sound, lighting aur party mixes ekdum zabardast rahe."
-            : `rohini delhi me DJ Suraj Rohini se ${focusLabel.toLowerCase()} book kiya tha, punchy bass aur nonstop dance vibe kamaal thi.`
-          : focusLabel === "All"
-            ? "Booked DJ Suraj Rohini in Sector 24 Delhi, punchy high-bass sound, vibrant lighting and nonstop crowd-pleasing party mixes."
-            : `Hired DJ Suraj Rohini in Sector 24 Delhi for ${focusLabel.toLowerCase()}, crisp punchy sound, punctual setup and electric dance-floor energy.`;
-        setReviewDraft(fallbackText);
+        // Real error dikhao — kabhi silent hardcoded review mat print karo
+        setError(
+          err.message || "Unable to generate a review draft. Please tap Rewrite."
+        );
       }
     } finally {
       if (requestId === requestIdRef.current) {
