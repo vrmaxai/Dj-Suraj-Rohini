@@ -60,7 +60,7 @@ const CLIENT_CONFIG = {
     "https://www.google.com/maps/dir/?api=1&destination=DJ+Suraj+Rohini+House+no+B-115+B-116+near+Shiv+Mandir+JJ+Colony+Sector+24+Rohini+Delhi+110085",
   // 8 Quick Actions (4 upar: Call, WhatsApp, Save Contact, Directions | niche active social links)
   instagramUrl: "https://www.instagram.com/dj_suraj_rohini/",
-  facebookUrl: "",
+  facebookUrl: "https://www.facebook.com/share/1dUy9YKHeW/?mibextid=wwXIfr",
   websiteUrl: "",
   googlePageUrl:
     "https://www.google.com/maps/search/?api=1&query=DJ+Suraj+Rohini+Sector+24+Rohini+Delhi+110085",
